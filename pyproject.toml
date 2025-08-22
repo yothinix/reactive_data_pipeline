@@ -1,23 +1,33 @@
-[tool.poetry]
+[project]
 name = "reactive_data_pipeline"
 version = "0.2.0"
 description = "A demonstration project for reactive data pipeline"
-authors = ["Yothin Muangsommuk <yothin.m@linecorp.com>"]
+authors = [
+    {name = "Yothin Muangsommuk", email = "yothin.m@linecorp.com"}
+]
+requires-python = ">=3.9"
+dependencies = [
+    "yfinance>=0.2.0",
+    "sqlmodel>=0.0.14",
+    "loguru>=0.7.0",
+    "celery>=5.3.0",
+    "dagster>=1.8.0",
+    "dagster-webserver>=1.8.0",
+    "black>=24.0.0",
+    "flake8>=6.0.0",
+]
 
-[tool.poetry.dependencies]
-python = "^3.8"
-yfinance = "^0.1.74"
-sqlmodel = "^0.0.6"
-loguru = "^0.6.0"
-celery = "^5.2.7"
-dagster = "^1.1.7"
-dagit = "^1.1.7"
-black = "^22.10.0"
-flake8 = "^5.0.4"
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.2.0",
+]
 
-[tool.poetry.dev-dependencies]
-pytest = "^7.2.0"
+[tool.dagster]
+module_name = "dagster_repository"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dagster_repository"]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"

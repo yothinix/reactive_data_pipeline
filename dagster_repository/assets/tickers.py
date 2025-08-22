@@ -13,8 +13,6 @@ from typing import List
 
 from loguru import logger
 
-from dagster_repository.resources import sqlite_resource
-
 
 @asset(
     compute_kind="sqlite",
@@ -22,8 +20,7 @@ from dagster_repository.resources import sqlite_resource
     partitions_def=DailyPartitionsDefinition(
         start_date="2022-10-01", timezone="Asia/Bangkok"
     ),
-    required_resource_keys={'db'},
-    resource_defs={'db': sqlite_resource}
+    required_resource_keys={'db'}
 )
 def ticker(context) -> List[Ticker]:
     tickers = context.op_config["tickers"]
@@ -41,8 +38,7 @@ def ticker(context) -> List[Ticker]:
     partitions_def=DailyPartitionsDefinition(
         start_date="2022-10-01", timezone="Asia/Bangkok"
     ),
-    required_resource_keys={'db'},
-    resource_defs={'db': sqlite_resource}
+    required_resource_keys={'db'}
 )
 def ticker_meta(context, ticker):
     context.resources.db.analysis(

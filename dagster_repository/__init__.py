@@ -1,1 +1,1 @@
-from .repository import dagster_repository
+from .repository import defs
